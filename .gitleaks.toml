@@ -1,0 +1,10 @@
+title = "Page QR secret scanning"
+
+[extend]
+useDefault = true
+
+# Browser captures, exported QR images, local dependency caches and generated
+# release files are not source. Release ZIP contents are independently allowlisted.
+[[allowlists]]
+description = "Generated local artifacts and dependencies"
+paths = ['''(^|/)(node_modules|output|\.playwright-cli|\.git)/''']

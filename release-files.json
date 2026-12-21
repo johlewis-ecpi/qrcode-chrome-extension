@@ -1,0 +1,19 @@
+[
+  "LICENSE",
+  "README.md",
+  "SECURITY.md",
+  "docs/RELEASE.md",
+  "icons/128.png",
+  "icons/16.png",
+  "icons/32.png",
+  "icons/48.png",
+  "manifest.json",
+  "popup.css",
+  "popup.html",
+  "popup.mjs",
+  "qr.mjs",
+  "urls.mjs",
+  "vendor/LICENSE",
+  "vendor/provenance.json",
+  "vendor/qrcode.mjs"
+]

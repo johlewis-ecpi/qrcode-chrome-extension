@@ -1,0 +1,24 @@
+{
+  "name": "page-qr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs && python3 -m unittest discover -s tests -p \"*_test.py\"",
+    "test:browser": "node scripts/check-browser.mjs",
+    "verify:vendor": "node scripts/verify-vendor.mjs",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "package": "npm run verify:vendor && python3 scripts/package.py",
+    "verify:package": "python3 scripts/package.py --verify",
+    "check": "npm run verify:vendor && npm test && python3 scripts/package.py && npm run verify:package"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright": "1.62.1",
+    "qrcode-generator": "2.0.4"
+  }
+}
