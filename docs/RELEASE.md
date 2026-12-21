@@ -77,20 +77,23 @@ Do not describe a release as fully validated until these checks are recorded:
 Camera performance cannot be established by a desktop decoder. Never record
 real private URLs or access-token links in committed test fixtures/screenshots.
 
-## Repository protections before making the repository public
+## Repository protections
 
-Dependency vulnerability alerts and automated security fixes were enabled during
-the initial hardening pass. GitHub rejected secret scanning/push protection for
-the then-private repository, and private vulnerability reporting was unavailable.
-These are service/plan limitations, not successful checks. Revisit them when the
-repository is public; do not assume they are enabled by this workflow.
+The repository is public. GitHub secret scanning, push protection, private
+vulnerability reporting, dependency vulnerability alerts and automated security
+fixes are enabled. Actions permits only GitHub-owned actions pinned to immutable
+commits, defaults tokens to read-only, and cannot approve pull requests. These
+are repository settings verified through GitHub's API; the workflow alone does
+not enable them.
 
-- [ ] Enable GitHub secret scanning and push protection if available.
-- [ ] Enable private vulnerability reporting and verify the SECURITY.md link.
-- [ ] Require the `checks` status check on the default branch after its first run;
-      restrict force pushes/deletions and use maintainer account 2FA.
-- [ ] Inspect `git diff --cached --stat` and `git diff --cached` before the first
-      commit. Only intentionally selected source/docs/tooling should be staged.
+- [x] Enable GitHub secret scanning and push protection.
+- [x] Enable private vulnerability reporting and verify the SECURITY.md link.
+- [ ] Verify the default branch requires the GitHub Actions `checks` result and
+      blocks force pushes/deletions before publishing a new release.
+- [ ] Keep maintainer account 2FA enabled; repository automation does not manage
+      personal account authentication settings.
+- [x] Inspect the staged file list and changes before the initial commit; only
+      reviewed source, documentation and tooling were included.
 - [ ] Complete a security review of the exact source/release archive being tagged.
 
 No workflow commits, pushes, publishes, or changes repository visibility.

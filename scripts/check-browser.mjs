@@ -34,12 +34,15 @@ try {
     await writeFile(destination, await readFile(path.join(root, name)));
   }
   context = await chromium.launchPersistentContext(path.join(temporary, 'profile'), {
-    ...(process.env.PAGE_QR_BROWSER_CHANNEL ? {channel: process.env.PAGE_QR_BROWSER_CHANNEL} : {}),
+    // Full Chromium's new headless mode supports extensions. The default
+    // reduced headless shell omits the Extensions CDP domain on Linux CI.
+    channel: process.env.PAGE_QR_BROWSER_CHANNEL || 'chromium',
     headless: true,
     args: ['--enable-unsafe-extension-debugging'],
     ignoreDefaultArgs: ['--disable-extensions']
   });
   const browser = context.browser();
+  console.log(`Browser: ${browser.version()}`);
   const cdp = await browser.newBrowserCDPSession();
   const {id} = await cdp.send('Extensions.loadUnpacked', {path: extension, enableInIncognito: true});
   const extensionOrigin = `chrome-extension://${id}/`;
@@ -160,9 +163,13 @@ try {
   assert.ok((await popup.state()).full, 'Selection resets when popup is reopened');
   for (const theme of ['light','dark']) {
     await popup.send('Emulation.setEmulatedMedia', {features:[{name:'prefers-color-scheme',value:theme}]});
-    const {cssContentSize} = await popup.send('Page.getLayoutMetrics');
-    const capture = await popup.send('Page.captureScreenshot', {format:'png', captureBeyondViewport:true, clip:{x:0,y:0,width:cssContentSize.width,height:cssContentSize.height,scale:1}});
-    await writeFile(path.join(output, `toolbar-${theme}.png`),Buffer.from(capture.data,'base64'));
+    // Popup targets do not reliably support captureBeyondViewport. Capture
+    // both ends of the scrollable viewport instead of stitching repeated tiles.
+    for (const position of ['top','bottom']) {
+      await popup.evaluate(`window.scrollTo(0,${position === 'top' ? '0' : 'document.documentElement.scrollHeight'}); new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))`);
+      const capture = await popup.send('Page.captureScreenshot', {format:'png'});
+      await writeFile(path.join(output, `toolbar-${theme}-${position}.png`),Buffer.from(capture.data,'base64'));
+    }
   }
   await popup.close();
 

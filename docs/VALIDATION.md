@@ -1,6 +1,6 @@
 # Validation record
 
-Date: 2026-12-21. Current uncommitted version: 1.0.0.
+Date: 2026-12-21. Initial pre-commit validation of version 1.0.0.
 
 ## Completed locally
 
@@ -24,16 +24,18 @@ Date: 2026-12-21. Current uncommitted version: 1.0.0.
 The scan reviews source and reachable security controls; it is not exhaustive
 verification of browser internals or every third-party algorithm.
 
-## External state and remaining gates
+## Publication state and remaining gates
 
 - GitHub dependency vulnerability alerts and automated security fixes enabled.
-- Secret scanning/push protection rejected by GitHub for the private repository;
-  private vulnerability reporting returned unavailable. Enable and verify these
-  after public visibility/plan support is available. CI Gitleaks is an additional
-  control, not a claim that GitHub push protection is active.
-- CI source has read-only permissions and pinned actions. Hosted CI cannot run
-  until source is committed/pushed; no such action was taken during this work.
+- After the reviewed source was committed and pushed with user authorization,
+  the repository was made public. Secret scanning, push protection and private
+  vulnerability reporting are now enabled and API-verified, alongside dependency
+  alerts and automatic security fixes.
+- Repository Actions settings enforce immutable GitHub-owned actions, read-only
+  default tokens, and no pull-request approvals by Actions. The hosted security
+  workflow runs on pushes; its current result is visible in GitHub Actions.
 - A physical phone scan, increased text scaling, and OS-level clipboard denial
   remain manual release checks. See `RELEASE.md`.
-- No commits, staging, pushes, releases, or repository visibility changes were
-  performed. A clean source scan does not waive the manual/service release gates.
+- No extension release or store publication was performed. A clean source scan
+  does not waive the manual release gates. The initial scan and local checks
+  preceded the authorized Git publication.

@@ -7,16 +7,15 @@ the first release, only the current source is supported.
 
 ## Reporting a vulnerability
 
-Use GitHub's private reporting channel when available:
+Report vulnerabilities through GitHub's enabled private reporting channel:
 https://github.com/johlewis-ecpi/qrcode-chrome-extension/security/advisories/new
 
-Private reporting is not available while the current private repository's
-GitHub plan does not support it. Until the maintainer enables it, open a public
-issue containing only a request for a private contact channel, with no exploit
-details, credentials, browsing URLs, screenshots, or other sensitive data.
-Wait for a private channel before sending the report. Do not post secrets in
-public issues or pull requests. Revoke or rotate any exposed access links or
-credentials through the service that issued them.
+Do not post exploit details, credentials, browsing URLs, screenshots containing
+private data, or other sensitive information in public issues or pull requests.
+If private reporting is temporarily unavailable, open an issue requesting a
+private contact channel without including vulnerability details. Revoke or
+rotate any exposed access links or credentials through the service that issued
+them.
 
 Include the affected extension version, Chrome version, a minimal reproduction
 using synthetic URLs, expected versus actual behavior, and the likely impact.
